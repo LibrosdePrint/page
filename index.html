@@ -37,10 +37,17 @@ width: 200px;
 display: none;
 }
 
-.EpisodiosInmersivo {
+EpisodiosInmersivoBotones {
 margin: 0 auto;
 height: 120px;
 width: 200px;
+display: none;
+}
+
+.EpisodiosInmersivo {
+margin: 0 auto;
+height: 100%;
+width: 100%;
 display: none;
 }
 
@@ -455,18 +462,18 @@ position: absolute;
 
 </div>
 
-<img id="Episodio1Inmersivo" onclick="LeerEpisodio1Inmersivo()" class="EpisodiosInmersivo"  src="https://github.com/LibrosdePrint/page/blob/main/Episodio1Poster.png?raw=true">
-
-<video autoplay muted id="Episodio1Inmersivo" class="EpisodiosInmersivo">
-  <source src="Episodio 1 Completo.mp4" type="video/mp4">
- Tu navegador no puede ver el video.
-</video>
-
+<img id="Episodio1Inmersivo" onclick="LeerEpisodio1Inmersivo()" class="EpisodiosInmersivoBotones"  src="https://github.com/LibrosdePrint/page/blob/main/Episodio1Poster.png?raw=true">
 
 <video autoplay muted id="Episodio1InmersivoFondo" class="FondoInmersivo">
   <source src="Episodio 1 Completo.mp4" type="video/mp4">
  Tu navegador no puede ver el video.
 </video>
+       
+<video autoplay muted id="Episodio1Inmersivo" class="EpisodiosInmersivo">
+  <source src="Episodio 1 Completo.mp4" type="video/mp4">
+ Tu navegador no puede ver el video.
+</video>
+
        
 <div id="EspacioCreditos">
 
@@ -754,6 +761,12 @@ const abrirEpisodiosClasico = document.querySelectorAll(".EpisodiosClasico");
       for (let i = 0; i < cerrarModo.length; i++) {
          cerrarModo[i].style.display = "none";
          
+}
+
+           const abrirEpisodiosClasico = document.querySelectorAll(".EpisodiosInmersivoBotones");
+      for (let i = 0; i < abrirEpisodiosClasico.length; i++) {
+       abrirEpisodiosClasico[i].style.display = "block";
+
 }
 
     document.getElementById("EspacioClasico").style.gap = "50px";
