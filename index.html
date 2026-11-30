@@ -869,18 +869,18 @@ document.getElementById("reset").style.display = "none";
 
 function LeerEpisodio1Inmersivo() {
 
+   const quitarBotonesInmersivos = document.querySelectorAll(".EpisodiosInmersivoBotones");
+      for (let i = 0; i < quitarBotonesInmersivos.length; i++) {
+         quitarBotonesInmersivos[i].style.display = "none";
+         
+}
+
 document.getElementById("EspacioClasico").style.gap = "0px";
        
 document.getElementById("Episodio1Inmersivo").style.display = "block";
 document.getElementById("Episodio1InmersivoFondo").style.display = "block";
 
     document.getElementById("Cerrar").style.display = "block";
-
-   const quitarBotonesInmersivos = document.querySelectorAll(".EpisodiosInmersivosBotones");
-      for (let i = 0; i < cerrarModo.length; i++) {
-         cerrarModo[i].style.display = "none";
-         
-}
 
 
 }
@@ -979,7 +979,7 @@ document.getElementById("EspacioCreditos").style.gap = "20px";
 function cerrar() {
 
 
-         const cerrar = document.querySelectorAll(".TyC, .Pv, .Creditos, .Libro1Menu, .Comentario, .Boton, .Modo, .EpisodiosClasico, .EpisodiosInmersivo, .FondoInmersivo, .EpisodiosInmersivosBotones");
+         const cerrar = document.querySelectorAll(".TyC, .Pv, .Creditos, .Libro1Menu, .Comentario, .Boton, .Modo, .EpisodiosClasico, .EpisodiosInmersivo, .FondoInmersivo, .EpisodiosInmersivoBotones");
       for (let i = 0; i < cerrar.length; i++) {
          cerrar[i].style.fontSize = "0px";
          cerrar[i].style.display = "none";
