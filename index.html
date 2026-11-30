@@ -7,6 +7,11 @@
        
 <style>
 
+body {
+background-color: white;
+background: none;
+}
+
 .Principal {
 display: block;
 text-align: center;
@@ -26,6 +31,13 @@ display: none;
 }
 
 .EpisodiosClasico {
+margin: 0 auto;
+height: 120px;
+width: 200px;
+display: none;
+}
+
+.EpisodiosInmersivo {
 margin: 0 auto;
 height: 120px;
 width: 200px;
@@ -224,6 +236,9 @@ position: absolute;
 
 <img onclick="ModoClasico()" class="Modo"  src="https://github.com/LibrosdePrint/page/blob/main/ModoClasicoPoster.png?raw=true">
 
+<img onclick="ModoInmersivo()" class="Modo"  src="https://github.com/LibrosdePrint/page/blob/main/ModoClasicoPoster.png?raw=true">
+
+
 <p class="Principal" id="Letrero">  Hey. Lee este ebook. </p>
 
 <img class="Principal, Libro" id="Libro1" onclick="input(); window.scrollTo({ top: 0, behavior: 'smooth' })" src="https://github.com/LibrosdePrint/page/blob/main/BiologiaMuyRara0.1.jpg?raw=true">
@@ -418,6 +433,9 @@ position: absolute;
 </div>
 
 </div>
+
+<img id="Episodio1Inmersivo" onclick="LeerEpisodio1Inmersivo()" class="EpisodiosInmersivo"  src="https://github.com/LibrosdePrint/page/blob/main/Episodio1Poster.png?raw=true">
+
 
        
 <div id="EspacioCreditos">
@@ -697,6 +715,28 @@ const abrirEpisodiosClasico = document.querySelectorAll(".EpisodiosClasico");
 
         
         }
+
+
+
+    function ModoInmersivo() {
+
+        const cerrarModo = document.querySelectorAll(".Modo");
+      for (let i = 0; i < cerrarModo.length; i++) {
+         cerrarModo[i].style.display = "none";
+         
+}
+
+const abrirEpisodiosClasico = document.querySelectorAll(".EpisodiosInmersivo");
+      for (let i = 0; i < abrirEpisodiosClasico.length; i++) {
+       abrirEpisodiosClasico[i].style.display = "block";
+
+}
+
+    document.getElementById("EspacioClasico").style.gap = "50px";
+
+        
+        }
+        
         
         
 
@@ -883,7 +923,7 @@ document.getElementById("EspacioCreditos").style.gap = "20px";
 function cerrar() {
 
 
-         const cerrar = document.querySelectorAll(".TyC, .Pv, .Creditos, .Libro1Menu, .Comentario, .Boton, .Modo, .EpisodiosClasico");
+         const cerrar = document.querySelectorAll(".TyC, .Pv, .Creditos, .Libro1Menu, .Comentario, .Boton, .Modo, .EpisodiosClasico, .EpisodiosInmersivo");
       for (let i = 0; i < cerrar.length; i++) {
          cerrar[i].style.fontSize = "0px";
          cerrar[i].style.display = "none";
