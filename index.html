@@ -869,6 +869,10 @@ document.getElementById("reset").style.display = "none";
 
 function LeerEpisodio1Inmersivo() {
 
+       
+document.getElementById("Episodio1Inmersivo").style.display = "block";
+document.getElementById("Episodio1InmersivoFondo").style.display = "block";
+
    const quitarBotonesInmersivos = document.querySelectorAll(".EpisodiosInmersivoBotones");
       for (let i = 0; i < quitarBotonesInmersivos.length; i++) {
          quitarBotonesInmersivos[i].style.display = "none";
@@ -876,11 +880,7 @@ function LeerEpisodio1Inmersivo() {
 }
 
 document.getElementById("EspacioClasico").style.gap = "0px";
-       
-document.getElementById("Episodio1Inmersivo").style.display = "block";
-document.getElementById("Episodio1InmersivoFondo").style.display = "block";
-
-    document.getElementById("Cerrar").style.display = "block";
+document.getElementById("Cerrar").style.display = "block";
 
 
 }
