@@ -968,28 +968,10 @@ if (Episodio1Inmersivo && Episodio1InmersivoFondo) {
 
 const BotonCerrarInmersivo = document.querySelector('#CerrarEpisodiosInmersivos');
 
-function detenerPorCompleto() {
-  if (!Episodio1Inmersivo) {
-    console.warn('No se encontró #Episodio1Inmersivo');
-    return;
-  }
-
-  Episodio1Inmersivo.autoplay = false;
-  Episodio1Inmersivo.muted = true;
-  Episodio1Inmersivo.pause();
-  Episodio1Inmersivo.currentTime = 0;
-  Episodio1Inmersivo.load();
-
-  if (Episodio1InmersivoFondo) {
-    Episodio1InmersivoFondo.autoplay = false;
-    Episodio1InmersivoFondo.muted = true;
-    Episodio1InmersivoFondo.pause();
-    Episodio1InmersivoFondo.currentTime = 0;
-    Episodio1InmersivoFondo.load();
-  }
-}
-
-BotonCerrarInmersivo?.addEventListener('click', detenerPorCompleto);
+BotonCerrarInmersivo?.addEventListener('click', () => {
+  Episodio1Inmersivo?.pause();
+  Episodio1InmersivoFondo?.pause();
+});
   
       
 
