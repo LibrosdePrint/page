@@ -889,18 +889,24 @@ document.getElementById("Cerrar").style.display = "block";
 
        
 const Episodio1Inmersivo = document.querySelector('#Episodio1Inmersivo');
+const Episodio1InmersivoFondo = document.querySelector('#Episodio1InmersivoFondo');
 const boton1Reiniciar = document.querySelector('#BotonEpisodio1Inmersivo');
 
 boton1Reiniciar?.addEventListener('click', () => {
-  if (!Episodio1Inmersivo) {
-    console.warn('No se encontró el elemento #Episodio1Inmersivo');
+  if (!Episodio1Inmersivo || !Episodio1InmersivoFondo) {
+    console.warn('Falta uno de los elementos de video en el DOM');
     return;
   }
 
   Episodio1Inmersivo.currentTime = 0;
+  Episodio1InmersivoFondo.currentTime = 0;
 
   Episodio1Inmersivo.play().catch((error) => {
-    console.warn('No se pudo iniciar la reproducción:', error);
+    console.warn('No se pudo reproducir el video principal:', error);
+  });
+
+  Episodio1InmersivoFondo.play().catch((error) => {
+    console.warn('No se pudo reproducir el video de fondo:', error);
   });
 });
 
