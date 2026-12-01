@@ -920,6 +920,12 @@ document.getElementById("Cerrar").style.display = "block";
        
 }
 
+const BotonCerrarInmersivo = document.querySelector('#CerrarEpisodiosInmersivos');
+
+BotonCerrarInmersivo?.addEventListener('click', () => {
+  Episodio1Inmersivo?.pause();
+  Episodio1InmersivoFondo?.pause();
+});
 
        
 const Episodio1Inmersivo = document.querySelector('#Episodio1Inmersivo');
@@ -968,15 +974,6 @@ if (Episodio1Inmersivo && Episodio1InmersivoFondo) {
     });
   });
 }
-
-const BotonCerrarInmersivo = document.querySelector('#CerrarEpisodiosInmersivos');
-const Episodio1Inmersivo = document.querySelector('#Episodio1Inmersivo');
-const Episodio1InmersivoFondo = document.querySelector('#Episodio1InmersivoFondo');
-
-BotonCerrarInmersivo?.addEventListener('click', () => {
-  Episodio1Inmersivo?.pause();
-  Episodio1InmersivoFondo?.pause();
-});
   
       
 
