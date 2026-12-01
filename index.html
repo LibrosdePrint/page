@@ -463,7 +463,7 @@ position: absolute;
 
 </div>
 
-<img onclick="LeerEpisodio1Inmersivo()" class="EpisodiosInmersivoBotones"  src="https://github.com/LibrosdePrint/page/blob/main/Episodio1Poster.png?raw=true">
+<img onclick="LeerEpisodio1Inmersivo()" id="BotonEpisodio1Inmersivo" class="EpisodiosInmersivoBotones" type="button" src="https://github.com/LibrosdePrint/page/blob/main/Episodio1Poster.png?raw=true">
 
 <video autoplay muted id="Episodio1InmersivoFondo" class="FondoInmersivo">
   <source src="Episodio 1 Completo.mp4" type="video/mp4">
@@ -884,6 +884,27 @@ document.getElementById("Cerrar").style.display = "block";
 
 
 }
+
+
+
+       
+const Episodio1Inmersivo = document.querySelector('#Episodio1Inmersivo');
+const boton1Reiniciar = document.querySelector('#BotonEpisodio1Inmersivo');
+
+boton1Reiniciar?.addEventListener('click', () => {
+  if (!Episodio1Inmersivo) {
+    console.warn('No se encontró el elemento #Episodio1Inmersivo');
+    return;
+  }
+
+  Episodio1Inmersivo.currentTime = 0;
+
+  Episodio1Inmersivo.play().catch((error) => {
+    console.warn('No se pudo iniciar la reproducción:', error);
+  });
+});
+
+       
 
   
   
