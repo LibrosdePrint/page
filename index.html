@@ -1078,11 +1078,13 @@ document.getElementById("EspacioCreditos").style.gap = "20px";
 
 function cerrar() {
 
+document.getElementById("Cerrar").style.display = "none";
 
-         const cerrar = document.querySelectorAll(".TyC, .Pv, .Creditos, .Libro1Menu, .Comentario, .Boton, .Modo, .EpisodiosClasico, .EpisodiosInmersivo, .FondoInmersivo, .EpisodiosInmersivoBotones");
-      for (let i = 0; i < cerrar.length; i++) {
-         cerrar[i].style.fontSize = "0px";
-         cerrar[i].style.display = "none";
+
+         const BotonCerrar = document.querySelectorAll(".TyC, .Pv, .Creditos, .Libro1Menu, .Comentario, .Boton, .Modo, .EpisodiosClasico, .EpisodiosInmersivo, .FondoInmersivo, .EpisodiosInmersivoBotones");
+      for (let i = 0; i < BotonCerrar.length; i++) {
+         BotonCerrar[i].style.fontSize = "0px";
+         BotonCerrar[i].style.display = "none";
 
 }
 
@@ -1097,12 +1099,8 @@ document.getElementById("Episodio1Inmersivo").style.display = "none";
 
 document.getElementById("BotonesEspacio").style.gap = "0px";
 document.getElementById("EspacioBiologia").style.gap = "0px";
-document.getElementById("EspacioClasico").style.gap = "0px";
 document.getElementById("Enviado").style.fontSize = "0px";
 
-document.getElementById("Cerrar").style.display = "none";
-
-       
     
     }
       
@@ -1399,3 +1397,4 @@ box-shadow: 0px 0px 5px;
        
 </body>
 </html>
+
