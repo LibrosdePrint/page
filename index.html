@@ -484,6 +484,9 @@ position: absolute;
   <source src="Episodio 1 Completo.mp4" type="video/mp4">
  Tu navegador no puede ver el video.
 </video>
+
+
+
        
 <video autoplay controls id="Episodio1Inmersivo" class="EpisodiosInmersivo">
   <source src="Episodio 1 Completo.mp4" type="video/mp4">
@@ -966,6 +969,8 @@ if (Episodio1Inmersivo && Episodio1InmersivoFondo) {
   });
 }
 
+const Episodio1Inmersivo = document.querySelector('#Episodio1Inmersivo');
+const Episodio1InmersivoFondo = document.querySelector('#Episodio1InmersivoFondo');
 const BotonCerrarInmersivo = document.querySelector('#CerrarEpisodiosInmersivos');
 
 BotonCerrarInmersivo?.addEventListener('click', () => {
