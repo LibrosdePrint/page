@@ -316,6 +316,13 @@ position: absolute;
 </video>
 
 
+
+
+<video autoplay muted loop playsinline webkit-playsinline id="CerrarEpisodiosInmersivos" onclick="cerrarEpisodiosInmersivos(); window.scrollTo({ top: 0, behavior: 'smooth' })" poster="https://github.com/LibrosdePrint/page/blob/main/CerrarBoton.png?raw=true">
+  <source src="QuitarAnimacion.mp4" type="video/mp4">
+</video>
+
+
 </div>
         
 <div id="EspacioBiologia">
@@ -884,7 +891,23 @@ document.getElementById("Cerrar").style.display = "block";
 
 
 }
+       
+function cerrarEpisodiosInmersivos() {
 
+document.getElementById("Episodio1Inmersivo").style.display = "none";
+document.getElementById("Episodio1InmersivoFondo").style.display = "none";
+
+   const quitarBotonesInmersivos = document.querySelectorAll(".EpisodiosInmersivoBotones");
+      for (let i = 0; i < quitarBotonesInmersivos.length; i++) {
+         quitarBotonesInmersivos[i].style.display = "block";
+         
+}
+
+document.getElementById("EspacioClasico").style.gap = "50px";
+document.getElementById("CerrarEpisodiosInmersivos").style.display = "none";
+document.getElementById("Cerrar").style.display = "block";
+       
+}
 
 
        
@@ -935,7 +958,7 @@ if (Episodio1Inmersivo && Episodio1InmersivoFondo) {
   });
 }
 
-const BotonCerrarInmersivo = document.querySelector('#Cerrar');
+const BotonCerrarInmersivo = document.querySelector('#CerrarEpisodiosInmersivos');
 
 function detenerPorCompleto() {
   if (!Episodio1Inmersivo) {
