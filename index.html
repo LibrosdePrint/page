@@ -479,7 +479,9 @@ position: absolute;
 </div>
 
 <img onclick="LeerEpisodio1Inmersivo()" id="BotonEpisodio1Inmersivo" class="EpisodiosInmersivoBotones" type="button" src="https://github.com/LibrosdePrint/page/blob/main/Episodio1Poster.png?raw=true">
-
+<img onclick="LeerEpisodio2Inmersivo()" id="BotonEpisodio2Inmersivo" class="EpisodiosInmersivoBotones" type="button" src="https://github.com/LibrosdePrint/page/blob/main/Episodio2Poster.png?raw=true">
+<img onclick="LeerEpisodio3Inmersivo()" id="BotonEpisodio3Inmersivo" class="EpisodiosInmersivoBotones" type="button" src="https://github.com/LibrosdePrint/page/blob/main/Episodio3Poster.png?raw=true">
+       
 <video autoplay muted id="Episodio1InmersivoFondo" class="FondoInmersivo">
   <source src="Episodio 1 Completo.mp4" type="video/mp4">
  Tu navegador no puede ver el video.
@@ -928,20 +930,18 @@ document.addEventListener('DOMContentLoaded', () => {
     boton1Reiniciar,
   });
 
-  function pausarVideos() {
-    if (!Episodio1Inmersivo) {
-      console.warn('No se encontró #Episodio1Inmersivo');
-    }
+  function pausarEpisodio1Inmersivo() {
+         
     Episodio1Inmersivo?.pause();
     Episodio1InmersivoFondo?.pause();
   }
 
-  BotonCerrarInmersivo?.addEventListener('click', pausarVideos);
+  BotonCerrarInmersivo?.addEventListener('click', pausarEpisodio1Inmersivo);
 
   document.addEventListener('click', (event) => {
     const clicEnCerrar = event.target.closest('#CerrarEpisodiosInmersivos');
     if (clicEnCerrar) {
-      pausarVideos();
+      pausarEpisodio1Inmersivo();
     }
   });
 
@@ -958,6 +958,14 @@ document.addEventListener('DOMContentLoaded', () => {
     Episodio1Inmersivo.addEventListener('pause', () => {
       Episodio1InmersivoFondo.pause();
     });
+
+
+
+
+
+
+
+       
 
     function sincronizarTiempo() {
       const diferencia = Math.abs(
