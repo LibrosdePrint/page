@@ -63,7 +63,10 @@ position: fixed;
 }
 
 
-
+.contador {
+  font-size: 150%;
+  text-align: center;
+}
 
 #Episodio1InmersivoFondo {
 display: none;
@@ -268,6 +271,8 @@ position: absolute;
 </head>
 
 <body>
+       
+        
 
 <img id="Print" onclick="seleccionarModo()" class="Principal"  src="https://github.com/LibrosdePrint/page/blob/main/PrintComenzar.webp?raw=true">
 
@@ -594,6 +599,80 @@ Servir como guía e inspiración para la mejora, corrección y actualización di
 <p class="Pv">Si tienes alguna duda o pregunta sobre esta Política de Privacidad, puedes ponerte en contacto a través del siguiente correo: joseangelvegasofficial@gmail.com.</p>
 
 </div>
+
+<main>
+        <p class="contador">Cantidad de veces que esta plataforma ha sido usada (contando PC y celulares):</p>
+        <div id="contador" class="contador">...</div>
+ </main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  import { getDatabase, ref, runTransaction, get } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBQnHsByiw9cLuaThxGlbZhtWgvzfH9kpE",
+    authDomain: "visitas-3ef6b.firebaseapp.com",
+    databaseURL: "https://visitas-3ef6b-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "visitas-3ef6b",
+    storageBucket: "visitas-3ef6b.firebasestorage.app",
+    messagingSenderId: "2582423211",
+    appId: "1:2582423211:web:7c28eb67dc7e799d4679ee",
+    measurementId: "G-TCEQYEQVNJ"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  getAnalytics(app);
+  const db = getDatabase(app);
+  const visitasRef = ref(db, "visitas/total");
+
+  const contadorEl = document.getElementById("contador");
+  const CLAVE_SESION = `visita_contada_${window.location.pathname}`;
+
+  function esRecargaDeNavegador() {
+    const entradasNavegacion = performance.getEntriesByType("navigation");
+    return entradasNavegacion.length > 0 && entradasNavegacion[0].type === "reload";
+  }
+
+  function mostrarTotal(total) {
+    if (!contadorEl) return;
+    contadorEl.textContent = Number(total || 0).toLocaleString("es-ES");
+  }
+
+  async function gestionarVisitas() {
+    try {
+      const yaContadaEnSesion = sessionStorage.getItem(CLAVE_SESION) === "true";
+      const esRecarga = esRecargaDeNavegador();
+
+      if (yaContadaEnSesion || esRecarga) {
+        sessionStorage.setItem(CLAVE_SESION, "true");
+        const snapshot = await get(visitasRef);
+        mostrarTotal(snapshot.val());
+        return;
+      }
+
+      const resultado = await runTransaction(visitasRef, (valorActual) => {
+        return (valorActual || 0) + 1;
+      });
+
+      sessionStorage.setItem(CLAVE_SESION, "true");
+
+      const total = resultado.committed
+        ? resultado.snapshot.val()
+        : (await get(visitasRef)).val() || 0;
+
+      mostrarTotal(total);
+    } catch (error) {
+      console.error(error);
+      if (contadorEl) {
+        contadorEl.textContent = "0";
+      }
+    }
+  }
+
+  gestionarVisitas();
+</script>
+
 
          <script>
    const scriptUrl = 'https://script.google.com/macros/s/AKfycbzRde1ZZvK0DygQyOKX03ZPIxm2CM0mZlgZeHx6bx-I2n1Y_eItBRHVTzc0cBgGceDz/exec';
@@ -1402,4 +1481,3 @@ box-shadow: 0px 0px 5px;
        
 </body>
 </html>
-
