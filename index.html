@@ -79,6 +79,22 @@ display: none;
 display: none;
 }
 
+#Episodio2InmersivoFondo {
+display: none;
+}
+
+#Episodio2Inmersivo {
+display: none;
+}
+
+#Episodio3InmersivoFondo {
+display: none;
+}
+
+#Episodio3Inmersivo {
+display: none;
+}
+
 #contador {
 display: block;
 }
@@ -499,17 +515,27 @@ position: absolute;
 <img onclick="LeerEpisodio1Inmersivo()" id="BotonEpisodio1Inmersivo" class="EpisodiosInmersivoBotones" type="button" src="https://github.com/LibrosdePrint/page/blob/main/Episodio1Poster.png?raw=true">
 <img onclick="LeerEpisodio2Inmersivo()" id="BotonEpisodio2Inmersivo" class="EpisodiosInmersivoBotones" type="button" src="https://github.com/LibrosdePrint/page/blob/main/Episodio2Poster.png?raw=true">
 <img onclick="LeerEpisodio3Inmersivo()" id="BotonEpisodio3Inmersivo" class="EpisodiosInmersivoBotones" type="button" src="https://github.com/LibrosdePrint/page/blob/main/Episodio3Poster.png?raw=true">
+
+
+
        
 <video autoplay muted id="Episodio1InmersivoFondo" class="FondoInmersivo">
+  <source src="Episodio 1 Completo.mp4" type="video/mp4">
+ Tu navegador no puede ver el video.
+</video>  
+<video autoplay controls id="Episodio1Inmersivo" class="EpisodiosInmersivo">
   <source src="Episodio 1 Completo.mp4" type="video/mp4">
  Tu navegador no puede ver el video.
 </video>
 
 
-
        
-<video autoplay controls id="Episodio1Inmersivo" class="EpisodiosInmersivo">
-  <source src="Episodio 1 Completo.mp4" type="video/mp4">
+<video autoplay muted id="Episodio2InmersivoFondo" class="FondoInmersivo">
+  <source src="Episodio 2 Completo.mp4" type="video/mp4">
+ Tu navegador no puede ver el video.
+</video>  
+<video autoplay controls id="Episodio2Inmersivo" class="EpisodiosInmersivo">
+  <source src="Episodio 2 Completo.mp4" type="video/mp4">
  Tu navegador no puede ver el video.
 </video>
 
@@ -995,18 +1021,30 @@ function LeerEpisodio1Inmersivo() {
 
 document.getElementById("Cerrar").style.display = "none";
 document.getElementById("CerrarEpisodiosInmersivos").style.display = "block";
-
        
 document.getElementById("Episodio1Inmersivo").style.display = "block";
 document.getElementById("Episodio1InmersivoFondo").style.display = "block";
 
-   document.getElementById("BotonEpisodio1Inmersivo").style.display = "none";
-   
-  document.getElementById("BotonEpisodio2Inmersivo").style.display = "none";
-  
-   document.getElementById("BotonEpisodio3Inmersivo").style.display = "none";
+document.getElementById("BotonEpisodio1Inmersivo").style.display = "none";   
+document.getElementById("BotonEpisodio2Inmersivo").style.display = "none";
+document.getElementById("BotonEpisodio3Inmersivo").style.display = "none";
+
+document.getElementById("EspacioClasico").style.gap = "0px";
 
 
+}
+
+function LeerEpisodio2Inmersivo() {
+
+document.getElementById("Cerrar").style.display = "none";
+document.getElementById("CerrarEpisodiosInmersivos").style.display = "block";
+       
+document.getElementById("Episodio2Inmersivo").style.display = "block";
+document.getElementById("Episodio2InmersivoFondo").style.display = "block";
+
+document.getElementById("BotonEpisodio1Inmersivo").style.display = "none";   
+document.getElementById("BotonEpisodio2Inmersivo").style.display = "none";
+document.getElementById("BotonEpisodio3Inmersivo").style.display = "none";
 
 document.getElementById("EspacioClasico").style.gap = "0px";
 
@@ -1019,6 +1057,8 @@ document.getElementById("CerrarEpisodiosInmersivos").style.display = "none";
 document.getElementById("Cerrar").style.display = "block";
 document.getElementById("Episodio1Inmersivo").style.display = "none";
 document.getElementById("Episodio1InmersivoFondo").style.display = "none";
+document.getElementById("Episodio2Inmersivo").style.display = "none";
+document.getElementById("Episodio2InmersivoFondo").style.display = "none";
 document.getElementById("BotonEpisodio1Inmersivo").style.display = "block";
 document.getElementById("BotonEpisodio2Inmersivo").style.display = "block";
 document.getElementById("BotonEpisodio3Inmersivo").style.display = "block";
