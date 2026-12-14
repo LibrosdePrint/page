@@ -15,12 +15,16 @@ transition: 0.5s;
 .Principal {
 display: block;
 text-align: center;
+color: black;
+transition: 0.5s;
 }
 
 #Print {
 height: 25%;
 width: 25%;
 margin: 0 auto;
+border: 2px solid white;
+border-radius: 5px;
 }
 
 .Modo {
@@ -864,7 +868,7 @@ botonCerrar.addEventListener('click', function() {
 
 function seleccionarModo() {
         
-const cerrarPrincipal = document.querySelectorAll(".Principal, .Libro, .contador");
+const cerrarPrincipal = document.querySelectorAll(".Principal, .Libro, .contador, .Luz");
       for (let i = 0; i < cerrarPrincipal.length; i++) {
          cerrarPrincipal[i].style.display = "none";
          
@@ -928,6 +932,12 @@ const abrirEpisodiosClasico = document.querySelectorAll(".EpisodiosClasico");
 document.getElementById("modoOscuro").style.display = "none";
 document.getElementById("modoClaro").style.display = "block";
 
+const Luz = document.querySelectorAll(".Principal, .contador, .Pv, .TyC, .Creditos");
+      for (let i = 0; i < Luz.length; i++) {
+         Luz[i].style.color = "white";
+         
+}
+
 }
 
  function modoClaro() {
@@ -935,12 +945,18 @@ document.getElementById("modoClaro").style.display = "block";
 document.getElementById("modoClaro").style.display = "none";
 document.getElementById("modoOscuro").style.display = "block";
 
+const Luz = document.querySelectorAll(".Principal, .contador, .Pv, .TyC, .Creditos");
+      for (let i = 0; i < Luz.length; i++) {
+         Luz[i].style.color = "black";
+         
+}
+
 }
 
        
         function input() {
         
-const cerrarPrincipal = document.querySelectorAll(".Principal, .Libro");
+const cerrarPrincipal = document.querySelectorAll(".Principal, .Libro, .Luz");
       for (let i = 0; i < cerrarPrincipal.length; i++) {
          cerrarPrincipal[i].style.display = "none";
          
@@ -1174,7 +1190,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function TerminosYCondiciones() {
 
-      const cerrar = document.querySelectorAll(".Libro, .Principal");
+      const cerrar = document.querySelectorAll(".Libro, .Principal, .contador, .Luz");
       for (let i = 0; i < cerrar.length; i++) {
          cerrar[i].style.fontSize = "0px";
          cerrar[i].style.display = "none";
@@ -1202,7 +1218,7 @@ document.getElementById("EspacioTyC").style.gap = "20px";
 function PoliticaDePrivacidad() {
 
 
-     const cerrar = document.querySelectorAll(".Libro, .Principal");
+     const cerrar = document.querySelectorAll(".Libro, .Principal, .contador, .Luz");
       for (let i = 0; i < cerrar.length; i++) {
          cerrar[i].style.fontSize = "0px";
          cerrar[i].style.display = "none";
@@ -1233,7 +1249,7 @@ function Creditos() {
 
 
 
-    const cerrar = document.querySelectorAll(".Libro, .Principal");
+    const cerrar = document.querySelectorAll(".Libro, .Principal, .contador, .Luz");
       for (let i = 0; i < cerrar.length; i++) {
          cerrar[i].style.fontSize = "0px";
          cerrar[i].style.display = "none";
@@ -1270,7 +1286,7 @@ document.getElementById("Cerrar").style.display = "none";
 
 }
 
- const abrir = document.querySelectorAll(".Libro, .Principal, .contador");
+ const abrir = document.querySelectorAll(".Libro, .Principal, .contador, .Luz");
       for (let i = 0; i < abrir.length; i++) {
              abrir[i].style.fontSize = "20px";
        abrir[i].style.display = "block";
