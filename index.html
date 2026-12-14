@@ -76,6 +76,14 @@ display: none;
 display: none;
 }
 
+#contador {
+display: block;
+}
+
+#CantidadVisitas {
+display: block;
+}
+
 
 #Letrero {
   font-size: 205%;
@@ -277,6 +285,7 @@ position: absolute;
 <img id="Print" onclick="seleccionarModo()" class="Principal"  src="https://github.com/LibrosdePrint/page/blob/main/PrintComenzar.webp?raw=true">
 
 <img onclick="ModoClasico()" class="Modo"  src="https://github.com/LibrosdePrint/page/blob/main/ModoClasicoPoster.png?raw=true">
+<img onclick="ModoInmersivo()" class="Modo"  src="https://github.com/LibrosdePrint/page/blob/main/ModoClasicoPoster.png?raw=true">
 
 <p class="Principal" id="Letrero">  Hey. Lee este ebook. </p>
 
@@ -601,7 +610,7 @@ Servir como guía e inspiración para la mejora, corrección y actualización di
 </div>
 
 <main>
-        <p class="contador">Cantidad de veces que esta plataforma ha sido usada (contando PC y celulares):</p>
+        <p id="CantidadVisitas" class="contador">Cantidad de veces que esta plataforma ha sido usada (contando PC y celulares):</p>
         <div id="contador" class="contador">...</div>
  </main>
 
@@ -813,7 +822,7 @@ botonCerrar.addEventListener('click', function() {
 
 function seleccionarModo() {
         
-const cerrarPrincipal = document.querySelectorAll(".Principal, .Libro");
+const cerrarPrincipal = document.querySelectorAll(".Principal, .Libro, .contador");
       for (let i = 0; i < cerrarPrincipal.length; i++) {
          cerrarPrincipal[i].style.display = "none";
          
@@ -973,6 +982,11 @@ document.getElementById("Episodio1Inmersivo").style.display = "block";
 document.getElementById("Episodio1InmersivoFondo").style.display = "block";
 
    document.getElementById("BotonEpisodio1Inmersivo").style.display = "none";
+   
+  document.getElementById("BotonEpisodio2Inmersivo").style.display = "none";
+  
+   document.getElementById("BotonEpisodio3Inmersivo").style.display = "none";
+
 
 
 document.getElementById("EspacioClasico").style.gap = "0px";
@@ -987,6 +1001,9 @@ document.getElementById("Cerrar").style.display = "block";
 document.getElementById("Episodio1Inmersivo").style.display = "none";
 document.getElementById("Episodio1InmersivoFondo").style.display = "none";
 document.getElementById("BotonEpisodio1Inmersivo").style.display = "block";
+document.getElementById("BotonEpisodio2Inmersivo").style.display = "block";
+document.getElementById("BotonEpisodio3Inmersivo").style.display = "block";
+
 document.getElementById("EspacioClasico").style.gap = "50px";
 
 }
@@ -1172,7 +1189,7 @@ document.getElementById("Cerrar").style.display = "none";
 
 }
 
- const abrir = document.querySelectorAll(".Libro, .Principal");
+ const abrir = document.querySelectorAll(".Libro, .Principal, .contador");
       for (let i = 0; i < abrir.length; i++) {
              abrir[i].style.fontSize = "20px";
        abrir[i].style.display = "block";
