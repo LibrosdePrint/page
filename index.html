@@ -539,6 +539,15 @@ position: absolute;
  Tu navegador no puede ver el video.
 </video>
 
+<video autoplay muted id="Episodio3InmersivoFondo" class="FondoInmersivo">
+  <source src="Episodio 3 Completo.mp4" type="video/mp4">
+ Tu navegador no puede ver el video.
+</video>  
+<video autoplay controls id="Episodio3Inmersivo" class="EpisodiosInmersivo">
+  <source src="Episodio 3 Completo.mp4" type="video/mp4">
+ Tu navegador no puede ver el video.
+</video>
+
        
 <div id="EspacioCreditos">
 
@@ -1079,6 +1088,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const Episodio2InmersivoFondo = document.querySelector('#Episodio2InmersivoFondo');
   const boton2Reiniciar = document.querySelector('#BotonEpisodio2Inmersivo');
 
+  const Episodio3Inmersivo = document.querySelector('#Episodio3Inmersivo');
+  const Episodio3InmersivoFondo = document.querySelector('#Episodio3InmersivoFondo');
+  const boton3Reiniciar = document.querySelector('#BotonEpisodio3Inmersivo');
+
   console.log({
     BotonCerrarInmersivo,
     Episodio1Inmersivo,
@@ -1087,6 +1100,9 @@ document.addEventListener('DOMContentLoaded', () => {
     Episodio2Inmersivo,
     Episodio2InmersivoFondo,
     boton2Reiniciar,
+    Episodio3Inmersivo,
+    Episodio3InmersivoFondo,
+    boton3Reiniciar,
   });
 
   function pausarTodosLosEpisodios() {
@@ -1094,6 +1110,8 @@ document.addEventListener('DOMContentLoaded', () => {
     Episodio1InmersivoFondo?.pause();
     Episodio2Inmersivo?.pause();
     Episodio2InmersivoFondo?.pause();
+    Episodio3Inmersivo?.pause();
+    Episodio3InmersivoFondo?.pause();
   }
 
   BotonCerrarInmersivo?.addEventListener('click', pausarTodosLosEpisodios);
@@ -1150,6 +1168,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   configurarEpisodio(Episodio1Inmersivo, Episodio1InmersivoFondo, boton1Reiniciar);
   configurarEpisodio(Episodio2Inmersivo, Episodio2InmersivoFondo, boton2Reiniciar);
+  configurarEpisodio(Episodio3Inmersivo, Episodio3InmersivoFondo, boton3Reiniciar);
+
 });
 
 function TerminosYCondiciones() {
