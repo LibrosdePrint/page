@@ -1071,15 +1071,25 @@ document.getElementById("EspacioClasico").style.gap = "50px";
 
 document.addEventListener('DOMContentLoaded', () => {
   const BotonCerrarInmersivo = document.querySelector('#CerrarEpisodiosInmersivos');
+
   const Episodio1Inmersivo = document.querySelector('#Episodio1Inmersivo');
   const Episodio1InmersivoFondo = document.querySelector('#Episodio1InmersivoFondo');
   const boton1Reiniciar = document.querySelector('#BotonEpisodio1Inmersivo');
 
+  const Episodio2Inmersivo = document.querySelector('#Episodio2Inmersivo');
+  const Episodio2InmersivoFondo = document.querySelector('#Episodio2InmersivoFondo');
+  const boton2Reiniciar = document.querySelector('#BotonEpisodio2Inmersivo');
+
   console.log({
     BotonCerrarInmersivo,
+         
     Episodio1Inmersivo,
     Episodio1InmersivoFondo,
     boton1Reiniciar,
+
+    Episodio2Inmersivo,
+    Episodio2InmersivoFondo,
+    boton2Reiniciar,
   });
 
   function pausarEpisodio1Inmersivo() {
@@ -1112,6 +1122,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
+        function pausarEpisodio2Inmersivo() {
+         
+    Episodio2Inmersivo?.pause();
+    Episodio2InmersivoFondo?.pause();
+  }
+
+  BotonCerrarInmersivo?.addEventListener('click', pausarEpisodio2Inmersivo);
+
+  document.addEventListener('click', (event) => {
+    const clicEnCerrar = event.target.closest('#CerrarEpisodiosInmersivos');
+    if (clicEnCerrar) {
+      pausarEpisodio2Inmersivo();
+    }
+  });
+
+  if (Episodio2Inmersivo && Episodio2InmersivoFondo) {
+    Episodio2InmersivoFondo.controls = false;
+    Episodio2InmersivoFondo.muted = true;
+
+    Episodio2Inmersivo.addEventListener('play', () => {
+      Episodio2InmersivoFondo.play().catch((err) => {
+        console.warn('No se pudo reproducir el fondo:', err);
+      });
+    });
+
+    Episodio2Inmersivo.addEventListener('pause', () => {
+      Episodio2InmersivoFondo.pause();
+    });
+
+
 
 
 
@@ -1119,7 +1159,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
        
 
-    function sincronizarTiempo() {
+    function sincronizarTiempo1() {
       const diferencia = Math.abs(
         Episodio1InmersivoFondo.currentTime - Episodio1Inmersivo.currentTime
       );
@@ -1143,6 +1183,39 @@ document.addEventListener('DOMContentLoaded', () => {
         console.warn('No se pudo reproducir el principal:', err);
       });
       Episodio1InmersivoFondo.play().catch((err) => {
+        console.warn('No se pudo reproducir el fondo:', err);
+      });
+    });
+  }
+});
+
+
+
+
+function sincronizarTiempo2() {
+      const diferencia = Math.abs(
+        Episodio2InmersivoFondo.currentTime - Episodio2Inmersivo.currentTime
+      );
+      if (diferencia > 0.15) {
+        Episodio2InmersivoFondo.currentTime = Episodio2Inmersivo.currentTime;
+      }
+    }
+
+    Episodio2Inmersivo.addEventListener('seeking', sincronizarTiempo);
+    Episodio2Inmersivo.addEventListener('seeked', sincronizarTiempo);
+
+    Episodio2Inmersivo.addEventListener('ratechange', () => {
+      Episodio2InmersivoFondo.playbackRate = Episodio2Inmersivo.playbackRate;
+    });
+
+    boton2Reiniciar?.addEventListener('click', () => {
+      Episodio2Inmersivo.currentTime = 0;
+      Episodio2InmersivoFondo.currentTime = 0;
+
+      Episodio2Inmersivo.play().catch((err) => {
+        console.warn('No se pudo reproducir el principal:', err);
+      });
+      Episodio2InmersivoFondo.play().catch((err) => {
         console.warn('No se pudo reproducir el fondo:', err);
       });
     });
