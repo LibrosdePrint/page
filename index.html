@@ -140,8 +140,22 @@ display: block;
   border-radius: 5px;
   }
   
+ .Libro2Menu {
+  display: none;
+  border: 2px solid white;
+  border-radius: 5px;
+  }
+  
   
     #Leer1 {
+    font-size: 0%;
+    width: 150px;
+    height: 80px;
+    margin: 0 auto;
+    display: none;
+         }
+         
+          #Leer2 {
     font-size: 0%;
     width: 150px;
     height: 80px;
@@ -216,6 +230,13 @@ flex-direction: column;
        color: black;
        }
 
+#Descripcion2 {
+       font-size: 0px;
+       text-align: center;
+       transition: 0.5s;
+       color: black;
+       }
+
 
        
         #Enviado {
@@ -262,6 +283,10 @@ display: grid;
 }
 
 
+#EspacioGuion {
+  display: grid;
+  gap: 0px;
+}
 
    #BotonesEspacio {
   display: grid;
@@ -338,9 +363,7 @@ position: absolute;
 
 <img class="Principal, Libro" id="Libro1" onclick="input(); window.scrollTo({ top: 0, behavior: 'smooth' })" src="https://github.com/LibrosdePrint/page/blob/main/BiologiaMuyRara0.1.jpg?raw=true">
 
-
-
-       
+<img class="Principal, Libro" id="Libro2" onclick="MenuGuion(); window.scrollTo({ top: 0, behavior: 'smooth' })" src="https://github.com/LibrosdePrint/page/blob/main/Josechicha%20Guion%20Portada.jpg?raw=true">
 
 <p class="Principal" id="TerminosYCondiciones" onclick="TerminosYCondiciones(); window.scrollTo({ top: 0, behavior: 'smooth' })"> Términos y Condiciones. </p>
 
@@ -355,6 +378,11 @@ position: absolute;
 <p id="Enviado"> ¡Enviado! </p>   
 
 <video autoplay muted loop playsinline webkit-playsinline class="Libro1Menu" id="Leer1" onclick="Leer1()" poster="https://github.com/LibrosdePrint/page/blob/main/LeerPoster.png?raw=true" type="video/mp4">
+</video>
+
+<p id="Descripcion2" class="Libro2Menu"> Este es el guión del famoso cortometraje animado "Josechicha". </p>
+
+<video autoplay muted loop playsinline webkit-playsinline class="Libro2Menu" id="Leer2" onclick="Leer2()" poster="https://github.com/LibrosdePrint/page/blob/main/LeerPoster.png?raw=true" type="video/mp4">
 </video>
 
 <form name="formulario" method="post" action="https://script.google.com/macros/s/AKfycbzRde1ZZvK0DygQyOKX03ZPIxm2CM0mZlgZeHx6bx-I2n1Y_eItBRHVTzc0cBgGceDz/exec">
@@ -445,6 +473,21 @@ position: absolute;
 <img class="Biologia"  src="https://github.com/LibrosdePrint/page/blob/main/BiologiaMuyRara0.48.jpg?raw=true">
 <img class="Biologia"  src="https://github.com/LibrosdePrint/page/blob/main/BiologiaMuyRara0.49.jpg?raw=true">
 <img class="Biologia"  src="https://github.com/LibrosdePrint/page/blob/main/BiologiaMuyRara0.50.jpg?raw=true">
+
+</div>
+
+<div id="EspacioGuion">
+       
+<img class="JosechichaGuion" src="https://github.com/LibrosdePrint/page/blob/main/JGuion1.png?raw=true">
+<img class="JosechichaGuion" src="https://github.com/LibrosdePrint/page/blob/main/JGuion2.png?raw=true">
+<img class="JosechichaGuion" src="https://github.com/LibrosdePrint/page/blob/main/JGuion3.png?raw=true">
+<img class="JosechichaGuion" src="https://github.com/LibrosdePrint/page/blob/main/JGuion4.png?raw=true">
+<img class="JosechichaGuion" src="https://github.com/LibrosdePrint/page/blob/main/JGuion5.png?raw=true">
+<img class="JosechichaGuion" src="https://github.com/LibrosdePrint/page/blob/main/JGuion6.png?raw=true">
+<img class="JosechichaGuion" src="https://github.com/LibrosdePrint/page/blob/main/JGuion7.png?raw=true">
+<img class="JosechichaGuion" src="https://github.com/LibrosdePrint/page/blob/main/JGuion8.png?raw=true">
+<img class="JosechichaGuion" src="https://github.com/LibrosdePrint/page/blob/main/JGuion9.png?raw=true">
+<img class="JosechichaGuion" src="https://github.com/LibrosdePrint/page/blob/main/JGuion10.png?raw=true">
 
 </div>
 
@@ -800,6 +843,28 @@ botonBiologia.addEventListener('click', function() {
 
 
 
+
+
+const botonGuion = document.querySelector('#Leer2');
+const paginasGuion = document.querySelectorAll('.JosechichaGuion');
+
+
+ botonGuion.addEventListener("click", () => {
+        paginasGuion.forEach(paginaGuion => {
+        
+            paginaGuion.style.border = obtenerAleatorio(borde);
+            paginaGuion.style.borderRadius = obtenerAleatorio(radiosTrazos);
+        });
+    });
+
+
+botonGuion.addEventListener('click', function() {
+    paginasGuion.forEach(p => p.classList.add('mostrar'));
+    paginasGuion.forEach(p => p.classList.remove('esconder'));
+});
+
+
+
 const botonEpisodio1Clasico = document.querySelector('#Episodio1Clasico');
 const paginasEpisodio1Clasico = document.querySelectorAll('.Episodio1ClasicoPaginas');
 
@@ -873,7 +938,7 @@ botonEpisodio3Clasico.addEventListener('click', function() {
 
 
 botonCerrar.addEventListener('click', function() {
-    [paginasBiologia, paginasEpisodio1Clasico, paginasEpisodio2Clasico, paginasEpisodio3Clasico].forEach(grupo => {
+    [paginasBiologia, paginasGuion, paginasEpisodio1Clasico, paginasEpisodio2Clasico, paginasEpisodio3Clasico].forEach(grupo => {
         grupo.forEach(p => {
             p.classList.remove('mostrar');
             p.classList.add('esconder');
@@ -982,6 +1047,8 @@ const Luz = document.querySelectorAll(".Principal, .contador, .Pv, .TyC, .Credit
        
         function input() {
         
+           document.getElementById("Cerrar").style.display = "block";
+        
 const cerrarPrincipal = document.querySelectorAll(".Principal, .Libro, .Luz, .contador");
       for (let i = 0; i < cerrarPrincipal.length; i++) {
          cerrarPrincipal[i].style.display = "none";
@@ -995,9 +1062,32 @@ const abrirLibro = document.querySelectorAll(".Libro1Menu, .Comentario");
        abrirLibro[i].style.visibility = "visible";
 
 }
-              
-    document.getElementById("Cerrar").style.display = "block";
+
+}
+
+
+
+           function MenuGuion() {
+           
+               document.getElementById("Cerrar").style.display = "block";
+               document.getElementById("EspacioGuion").style.gap = "20px";
+
+
+        
+const cerrarPrincipal = document.querySelectorAll(".Principal, .Libro, .Luz, .contador");
+      for (let i = 0; i < cerrarPrincipal.length; i++) {
+         cerrarPrincipal[i].style.display = "none";
          
+}
+
+const abrirLibro = document.querySelectorAll(".Libro2Menu");
+      for (let i = 0; i < abrirLibro.length; i++) {
+       abrirLibro[i].style.display = "block";
+       abrirLibro[i].style.fontSize = "20px";
+       abrirLibro[i].style.visibility = "visible";
+
+}
+              
         }
         
         function enviado() {
@@ -1323,7 +1413,7 @@ function cerrar() {
 document.getElementById("Cerrar").style.display = "none";
 
 
-         const BotonCerrar = document.querySelectorAll(".TyC, .Pv, .Creditos, .Libro1Menu, .Comentario, .Boton, .Modo, .EpisodiosClasico, .EpisodiosInmersivo, .FondoInmersivo, .EpisodiosInmersivoBotones");
+         const BotonCerrar = document.querySelectorAll(".TyC, .Pv, .Creditos, .Libro1Menu, .Libro2Menu, .Comentario, .Boton, .Modo, .EpisodiosClasico, .EpisodiosInmersivo, .FondoInmersivo, .EpisodiosInmersivoBotones");
       for (let i = 0; i < BotonCerrar.length; i++) {
          BotonCerrar[i].style.fontSize = "0px";
          BotonCerrar[i].style.display = "none";
@@ -1340,6 +1430,7 @@ document.getElementById("Episodio1Inmersivo").style.display = "none";
 
 
 document.getElementById("BotonesEspacio").style.gap = "0px";
+document.getElementById("EspacioGuion").style.gap = "0px";
 document.getElementById("EspacioBiologia").style.gap = "0px";
 document.getElementById("Enviado").style.fontSize = "0px";
 
@@ -1374,6 +1465,36 @@ document.getElementById("Enviado").style.fontSize = "0px";
        }
 
 .Biologia.esconder {
+        width: 0% !important;
+        height: auto !important;
+        margin: 0 auto;
+        position: relative;
+       display: none;
+        }
+
+
+    
+    .JosechichaGuion {
+        width: 0% !important;
+        height: auto !important;
+        margin: 0 auto;
+        position: relative;
+                  display: none;
+        }
+
+
+     .JosechichaGuion.mostrar {
+           outline: black solid 2px;
+     display: flex;
+        width: 40% !important;
+        height: auto !important;
+        animation: PaginasBiologia 2s both;
+            transform: translateY(25%);
+       display: block;
+
+       }
+
+.JosechichaGuion.esconder {
         width: 0% !important;
         height: auto !important;
         margin: 0 auto;
