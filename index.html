@@ -1468,25 +1468,27 @@ document.getElementById("Enviado").style.fontSize = "0px";
 
 <style>
       
-    .Biologia {
-        width: 0% !important;
-        height: auto !important;
-        margin: 0 auto;
-        position: relative;
-                  display: none;
-        }
+   .Biologia {
+  width: 0%;
+  height: auto;
+  margin: 0 auto;
+  position: relative;
+}
 
+.Biologia.mostrar {
+  display: block;
+  width: 40%;
+  height: auto;
+  outline: black solid 2px;
+  transform: translateY(25%);
+  transition: width 1s ease;
+}
 
-     .Biologia.mostrar {
-           outline: black solid 2px;
-     display: flex;
-        width: 40% !important;
-        height: auto !important;
-        animation: PaginasBiologia 2s both;
-            transform: translateY(25%);
-       display: block;
+.Biologia.mostrar:hover {
+  width: 80%;
+    z-index: 500;
 
-       }
+}
 
 .Biologia.esconder {
         width: 0% !important;
@@ -1497,26 +1499,26 @@ document.getElementById("Enviado").style.fontSize = "0px";
         }
 
 
-    
-    .JosechichaGuion {
-        width: 0% !important;
-        height: auto !important;
-        margin: 0 auto;
-        position: relative;
-                  display: none;
-        }
+ .JosechichaGuion {
+  width: 0%;
+  height: auto;
+  margin: 0 auto;
+  position: relative;
+}
 
+.JosechichaGuion.mostrar {
+  display: block;
+  width: 40%;
+  height: auto;
+  outline: black solid 2px;
+  transform: translateY(25%);
+  transition: width 1s ease;
+}
 
-     .JosechichaGuion.mostrar {
-           outline: black solid 2px;
-     display: flex;
-        width: 40% !important;
-        height: auto !important;
-        animation: PaginasBiologia 2s both;
-            transform: translateY(25%);
-       display: block;
-
-       }
+.JosechichaGuion.mostrar:hover {
+  width: 80%;
+  z-index: 500;
+}
 
 .JosechichaGuion.esconder {
         width: 0% !important;
@@ -1525,6 +1527,9 @@ document.getElementById("Enviado").style.fontSize = "0px";
         position: relative;
        display: none;
         }
+
+    
+   
         
         .Episodio1ClasicoPaginas {
         width: 0% !important;
