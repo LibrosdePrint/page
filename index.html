@@ -57,9 +57,21 @@ width: 100%;
 display: none;
 }
 
-
+#FondoVideoGuion {
+display: none;
+}
 
 .FondoInmersivo {
+position: fixed;
+  filter: blur(100px);
+  right: 0;
+  bottom: 0;
+  min-width: 100%; 
+  min-height: 100%;
+  display: none;
+}
+
+.FondoVideo {
 position: fixed;
   filter: blur(100px);
   right: 0;
@@ -1069,8 +1081,9 @@ const abrirLibro = document.querySelectorAll(".Libro1Menu, .Comentario");
 
            function MenuGuion() {
            
-               document.getElementById("Cerrar").style.display = "block";
-               document.getElementById("EspacioGuion").style.gap = "20px";
+document.getElementById("Cerrar").style.display = "block";
+document.getElementById("EspacioGuion").style.gap = "20px";
+document.getElementById("FondoVideoGuion").style.display = "block";
 
 
         
@@ -1427,6 +1440,10 @@ document.getElementById("Cerrar").style.display = "none";
 }
 
 document.getElementById("Episodio1Inmersivo").style.display = "none";
+document.getElementById("Episodio2Inmersivo").style.display = "none";
+document.getElementById("Episodio3Inmersivo").style.display = "none";
+document.getElementById("FondoVideoGuion").style.display = "none";
+
 
 
 document.getElementById("BotonesEspacio").style.gap = "0px";
