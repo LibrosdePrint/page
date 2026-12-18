@@ -148,6 +148,7 @@ display: block;
   }
   
   .Libro1Menu {
+ transform: translateY(200px);
   display: none;
   border: 2px solid white;
   border-radius: 5px;
@@ -158,6 +159,8 @@ display: block;
   border: 2px solid white;
   border-radius: 5px;
 z-index: 200;
+ transform: translateY(200px);
+
   }
   
   
@@ -167,6 +170,7 @@ z-index: 200;
     height: 80px;
     margin: 0 auto;
     display: none;
+   
          }
          
           #Leer2 {
@@ -236,6 +240,11 @@ margin: 0 auto;
 display: flex;
 flex-direction: column;
      }
+     
+     #escribirTexto {
+ transform: translateY(200px);
+
+}
 
 #Descripcion1 {
        font-size: 0px;
@@ -264,7 +273,7 @@ flex-direction: column;
 display: none;
       width: 25%;
        position: fixed;
-       bottom: 0%;
+       top: 0%;
         left: 0%;
        z-index: 200;
          }
@@ -1518,7 +1527,9 @@ document.getElementById("Enviado").style.fontSize = "0px";
   height: auto;
   outline: black solid 2px;
   transform: translateY(25%);
-  transition: width 1s ease;
+  transition: width 0.5s ease;
+          transform: translateY(200px);
+
 }
 
 .JosechichaGuion.mostrar:hover {
@@ -1693,6 +1704,7 @@ box-shadow: 0px 0px 5px;
         height: auto !important;
         max-height: 100vh;
         
+        
 
         }
 
@@ -1722,7 +1734,8 @@ box-shadow: 0px 0px 5px;
         height: auto !important;
         max-height: 100vh;
          transition: width 0.2s ease;
-       
+        transform: translateY(200px);
+
         }
 
 .JosechichaGuion.mostrar:hover {
