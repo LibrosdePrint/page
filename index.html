@@ -394,7 +394,7 @@ position: absolute;
 <video autoplay muted loop playsinline webkit-playsinline class="Libro1Menu" id="Leer1" onclick="Leer1()" poster="https://github.com/LibrosdePrint/page/blob/main/LeerPoster.png?raw=true" type="video/mp4">
 </video>
 
-<p id="Descripcion2" class="Libro2Menu"> Este es el guión del famoso cortometraje animado "Josechicha". </p>
+<p id="Descripcion2" class="Libro2Menu"> Este es el guión del famoso cortometraje animado "Josechicha". Toca las páginas para hacer zoom. </p>
 
 <video autoplay muted loop playsinline webkit-playsinline class="Libro2Menu" id="Leer2" onclick="Leer2()" poster="https://github.com/LibrosdePrint/page/blob/main/LeerPoster.png?raw=true" type="video/mp4">
 </video>
@@ -1703,6 +1703,8 @@ box-shadow: 0px 0px 5px;
         position: relative;
         }
 
+        
+
 
 .JosechichaGuion {
         width: 0% !important;
@@ -1719,9 +1721,15 @@ box-shadow: 0px 0px 5px;
         width: 95% !important;
         height: auto !important;
         max-height: 100vh;
-        
-
+         transition: width 0.2s ease;
+       
         }
+
+.JosechichaGuion.mostrar:hover {
+width: 200% !important;
+right: 50%;
+z-index: 500;
+       }
 
 .JosechichaGuion.esconder {
         width: 0% !important;
