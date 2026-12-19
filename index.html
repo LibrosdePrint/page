@@ -314,7 +314,7 @@ flex-direction: column;
       position: fixed;
       top: 0%;
       left: 0%;
-      z-index: 200;
+      z-index: 2000;
       transition: 0.25s;
      border: 2px solid;
          }
@@ -343,7 +343,11 @@ flex-direction: column;
 
 }
          
-         
+        
+        #EspacioLibros {
+  display: grid;
+  gap: 20px;
+}
          
  #EspacioBiologia {
   display: grid;
@@ -437,9 +441,15 @@ position: absolute;
 
 <p class="Principal" id="Letrero">  Hey. Lee este ebook. </p>
 
+
+<div id="EspacioLibros">
+
 <img class="Principal, Libro" id="Libro1" onclick="input(); window.scrollTo({ top: 0, behavior: 'smooth' })" src="https://github.com/LibrosdePrint/page/blob/main/BiologiaMuyRara0.1.jpg?raw=true">
 
 <img class="Principal, Libro" id="Libro2" onclick="MenuGuion(); window.scrollTo({ top: 0, behavior: 'smooth' })" src="https://github.com/LibrosdePrint/page/blob/main/Josechicha%20Guion%20Portada.jpg?raw=true">
+
+</div>
+
 
 <p class="Principal" id="TerminosYCondiciones" onclick="TerminosYCondiciones(); window.scrollTo({ top: 0, behavior: 'smooth' })"> Términos y Condiciones. </p>
 
@@ -1792,7 +1802,6 @@ width: 20%;
 .JosechichaGuion.mostrar:hover {
 width: 200% !important;
 max-height: 200vh;
-z-index: 500;
 
        }
 
