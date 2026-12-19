@@ -316,7 +316,9 @@ flex-direction: column;
       left: 0%;
       z-index: 200;
       transition: 0.25s;
+     border: 2px solid;
          }
+        
          
          #Cerrar:hover {
          width: 11%;
@@ -325,13 +327,21 @@ flex-direction: column;
          
          
         #CerrarEpisodiosInmersivos {
-display: none;
+       display: none;
       width: 10%;
        position: fixed;
        top: 0%;
         left: 0%;
        z-index: 200;
+       border: 2px solid;
+             transition: 0.25s;
+
          }
+         
+                #CerrarEpisodiosInmersivos:hover {
+                         width: 11%;
+
+}
          
          
          
@@ -556,11 +566,6 @@ position: absolute;
 <img class="JosechichaGuion" src="https://github.com/LibrosdePrint/page/blob/main/JGuion10C.png?raw=true">
 
 </div>
-
-<video autoplay muted loop id="FondoVideoGuion" class="FondoVideo">
-  <source src="EditGuion.mp4" type="video/mp4">
- Tu navegador no puede ver el video.
-</video>  
 
 <div id="BotonesEspacio">
 
@@ -1142,8 +1147,6 @@ const abrirLibro = document.querySelectorAll(".Libro1Menu, .Comentario");
            
 document.getElementById("Cerrar").style.display = "block";
 document.getElementById("EspacioGuion").style.gap = "20px";
-document.getElementById("FondoVideoGuion").style.display = "block";
-
 
         
 const cerrarPrincipal = document.querySelectorAll(".Principal, .Libro, .Luz, .contador");
@@ -1788,7 +1791,9 @@ width: 20%;
 
 .JosechichaGuion.mostrar:hover {
 width: 200% !important;
+max-height: 200vh;
 z-index: 500;
+
        }
 
 .JosechichaGuion.esconder {
